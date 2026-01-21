@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaico da Fé | Diversidade e Respeito - Por Bruno Reallyme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Open+Sans:wght@400;600&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #f9f9f9;
+            --text-color: #333333;
+            --primary-color: #2c3e50; /* Azul Escuro Neutro */
+            --accent-color: #d4ac0d; /* Dourado */
+            --font-main: 'Open Sans', sans-serif;
+            --font-title: 'Merriweather', serif;
+            --card-bg: #ffffff;
+        }
+
+        /* --- TEMAS DE ACESSIBILIDADE --- */
+        .high-contrast {
+            --bg-color: #000000;
+            --text-color: #ffff00;
+            --primary-color: #ffff00;
+            --accent-color: #00ffff;
+            --card-bg: #1a1a1a;
+        }
+
+        .dyslexia-font {
+            --font-main: 'Comic Neue', cursive, sans-serif !important; /* Fontes arredondadas ajudam na dislexia */
+            --font-title: 'Comic Neue', cursive, sans-serif !important;
+            letter-spacing: 1.5px;
+            line-height: 1.8;
+            word-spacing: 5px;
+        }
+
+        .large-font-mode {
+            font-size: 1.3em;
+        }
+
+        /* --- ESTRUTURA GERAL --- */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            transition: all 0.5s ease;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Painel de Acessibilidade Flutuante */
+        #accessibility-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .ac-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ac-btn:hover { transform: scale(1.1); background: var(--accent-color); }
+        .high-contrast #accessibility-panel { background: #333; border: 1px solid yellow; }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle { font-style: italic; margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+
+        /* BANDEIRA DA DIVERSIDADE (CSS ART) */
+        .diversity-flag {
+            height: 10px;
+            width: 100%;
+            background: linear-gradient(to right, #FF5733, #FFC300, #DAF7A6, #33FF57, #33FFF6, #335BFF, #8E33FF);
+            margin-top: 20px;
+        }
+
+        /* --- NAVEGAÇÃO PRINCIPAL --- */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: var(--card-bg);
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-color);
+            padding: 10px 20px;
+            font-family: var(--font-title);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 5px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO --- */
+        .page-section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s;
+        }
+
+        .active-section { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 {
+            font-family: var(--font-title);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* --- CARDS INTELIGENTES (INTOLERÂNCIA & LEIS) --- */
+        .law-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .law-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #c0392b; /* Vermelho alerta */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .action-btn:hover { background: #a93226; box-shadow: 0 5px 10px rgba(0,0,0,0.2); }
+        .btn-search { background: #2980b9; }
+        .btn-search:hover { background: #2471a3; }
+
+        /* --- GALERIA DAS RELIGIÕES (Cores Dinâmicas) --- */
+        .religion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .religion-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .religion-card:hover { transform: translateY(-10px); }
+
+        .religion-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .religion-body { padding: 25px; }
+
+        .religion-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+        
+        .myth-buster {
+            background: rgba(0,0,0,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        /* Cores Específicas */
+        .theme-christian { background: linear-gradient(to right, #f1c40f, #f39c12); } /* Dourado/Luz */
+        .theme-islam { background: linear-gradient(to right, #27ae60, #2ecc71); } /* Verde */
+        .theme-judaism { background: linear-gradient(to right, #2980b9, #3498db); } /* Azul */
+        .theme-african { background: linear-gradient(to right, #d35400, #e67e22); } /* Terra/Laranja */
+        .theme-eastern { background: linear-gradient(to right, #8e44ad, #9b59b6); } /* Roxo/Espiritual */
+        .theme-indigenous { background: linear-gradient(to right, #16a085, #1abc9c); } /* Floresta */
+
+        /* Botões de Pesquisa de Manuscritos */
+        .manuscript-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .manuscript-btn:hover { background: var(--primary-color); color: white; }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 5px solid var(--accent-color);
+        }
+        footer a { color: var(--accent-color); text-decoration: none; font-weight: bold; }
+
+        /* Botão Guia de Áudio */
+        #audio-guide {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: #2c3e50;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 172, 13, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="accessibility-panel">
+        <button class="ac-btn" onclick="toggleContrast()" aria-label="Alto Contraste" title="Alto Contraste"><i class="fas fa-adjust"></i></button>
+        <button class="ac-btn" onclick="toggleFontSize()" aria-label="Aumentar Fonte" title="Aumentar Fonte"><i class="fas fa-text-height"></i></button>
+        <button class="ac-btn" onclick="toggleDyslexia()" aria-label="Fonte para Dislexia" title="Modo Dislexia"><i class="fas fa-font"></i></button>
+        <button class="ac-btn" onclick="stopSpeak()" aria-label="Parar Áudio" title="Parar Leitura"><i class="fas fa-volume-mute"></i></button>
+    </div>
+
+    <header>
+        <h1>Mosaico da Fé</h1>
+        <p class="subtitle">Educação, Respeito e Diversidade Religiosa</p>
+        <div class="diversity-flag"></div>
+        <p style="margin-top: 20px;">Curadoria e Desenvolvimento: <strong>Bruno Reallyme</strong></p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('intro')" class="active">Início</button>
+        <button onclick="showSection('intolerance')">Intolerância & Leis</button>
+        <button onclick="showSection('religions')">Culturas & Crenças</button>
+        <button onclick="showSection('search')">Biblioteca Digital</button>
+    </nav>
+
+    <section id="intro" class="page-section active-section">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <h2>Bem-vindo ao Jardim do Respeito</h2>
+            <img src="https://cdn-icons-png.flaticon.com/512/3209/3209965.png" alt="Mãos unidas segurando o globo com símbolos religiosos" style="width: 200px; margin: 20px 0;">
+            <p style="font-size: 1.1rem;">
+                A fé é um prisma com muitas faces. Seja no som dos atabaques, no silêncio da meditação, na leitura da Torá ou na oração na mesquita, a busca pelo sagrado é um direito humano universal.
+            </p>
+            <p>
+                Este portal foi criado para desmistificar preconceitos através do conhecimento. Explore as tradições, conheça as leis que te protegem e descubra a beleza da pluralidade humana.
+            </p>
+            <button onclick="speak('Bem-vindo ao Mosaico da Fé. Eu sou sua guia virtual. Este site é totalmente acessível. Use os botões no topo para ajustar contraste e fonte. Navegue pelas seções para aprender sobre leis contra intolerância e conhecer diversas religiões.')" style="background: var(--accent-color); border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin-top: 20px; font-weight: bold;">
+                <i class="fas fa-volume-up"></i> Ouvir Introdução
+            </button>
+        </div>
+    </section>
+
+    <section id="intolerance" class="page-section">
+        <h2>Combate à Intolerância Religiosa</h2>
+        <p>A intolerância religiosa é crime. Conhecer seus direitos é o primeiro passo para a defesa.</p>
+        
+        <div class="law-container">
+            <div class="law-card">
+                <i class="fas fa-balance-scale" style="font-size: 2.5rem; color: #c0392b;"></i>
+                <h3>O que diz a Lei?</h3>
+                <p>No Brasil, a <strong>Lei nº 11.635/2007</strong> instituiu o Dia Nacional de Combate à Intolerância Religiosa (21 de janeiro). Além disso, a <strong>Lei 14.532/2023</strong> equipara a injúria racial ao racismo, protegendo também a liberdade religiosa com penas severas.</p>
+                <button class="action-btn btn-search" onclick="smartSearch('Lei 14.532/2023 intolerância religiosa', 'google')"><i class="fab fa-google"></i> Consultar Lei na Íntegra</button>
+            </div>
+
+            <div class="law-card">
+                <i class="fas fa-bullhorn" style="font-size: 2.5rem; color: #c0392b;"></i>
+                <h3>Canais de Denúncia</h3>
+                <p>Foi vítima ou testemunhou um ato de intolerância? Não se cale. O Estado oferece canais seguros e anônimos.</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li><i class="fas fa-phone-alt"></i> <strong>Disque 100:</strong> Direitos Humanos</li>
+                    <li><i class="fas fa-laptop"></i> <strong>Delegacia Virtual:</strong> Registre B.O. online</li>
+                </ul>
+                <button class="action-btn" onclick="window.open('https://www.gov.br/mdh/pt-br/assuntos/denuncie', '_blank')"><i class="fas fa-external-link-alt"></i> Fazer Denúncia Online</button>
+            </div>
+
+            <div class="law-card">
+                <i class="fas fa-users" style="font-size: 2.5rem; color: #c0392b;"></i>
+                <h3>Impacto Social</h3>
+                <p>A intolerância ataca principalmente religiões de matriz africana no Brasil. É dever da escola e da sociedade promover o letramento religioso para construir a paz.</p>
+                <button class="action-btn btn-search" onclick="smartSearch('Estatísticas intolerância religiosa Brasil 2025', 'google')"><i class="fas fa-chart-bar"></i> Ver Estatísticas Recentes</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="religions" class="page-section">
+        <h2>Expressões do Sagrado</h2>
+        <p>Clique nos botões de pesquisa para aprofundar seu conhecimento em fontes confiáveis.</p>
+
+        <div class="religion-grid">
+            
+            <div class="religion-card">
+                <div class="religion-header theme-african">
+                    <i class="fas fa-drum religion-icon"></i>
+                    <h3>Matrizes Africanas</h3>
+                    <small>Candomblé, Umbanda e outros</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Filosofia:</strong> Conexão profunda com a natureza e os ancestrais. O Axé é a energia vital que move o universo.</p>
+                    <p><strong>Divindades:</strong> Orixás, Voduns e Nkisis (manifestações das forças da natureza).</p>
+                    <div class="myth-buster">
+                        <i class="fas fa-check-circle" style="color: green;"></i> <strong>Desmistificando:</strong> Exu não é o diabo. Exu é o mensageiro, o guardião dos caminhos e da comunicação.
+                    </div>
+                    <button class="manuscript-btn" onclick="smartSearch('História dos Orixás e filosofia yorubá', 'google')">Pesquisar Tradições</button>
+                </div>
+            </div>
+
+            <div class="religion-card">
+                <div class="religion-header theme-christian">
+                    <i class="fas fa-cross religion-icon"></i>
+                    <h3>Cristianismo</h3>
+                    <small>Catolicismo, Protestantismo, Espiritismo</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Filosofia:</strong> Baseada na vida e ensinamentos de Jesus de Nazaré. Foca no amor ao próximo, caridade e perdão.</p>
+                    <p><strong>Fato Curioso:</strong> O Cristianismo é a maior religião do mundo, mas possui milhares de denominações com ritos totalmente diferentes.</p>
+                    <button class="manuscript-btn" onclick="smartSearch('Bíblia Sagrada estudo histórico', 'google')">Pesquisar Estudos Bíblicos</button>
+                </div>
+            </div>
+
+            <div class="religion-card">
+                <div class="religion-header theme-islam">
+                    <i class="fas fa-moon religion-icon"></i>
+                    <h3>Islamismo</h3>
+                    <small>A religião da submissão à paz</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Filosofia:</strong> Monoteísmo estrito. Segue os 5 pilares: Fé, Oração, Caridade, Jejum (Ramadã) e Peregrinação.</p>
+                    <div class="myth-buster">
+                        <i class="fas fa-check-circle" style="color: green;"></i> <strong>Desmistificando:</strong> "Jihad" significa "esforço" ou "luta interna" para ser uma pessoa melhor, e não necessariamente guerra.
+                    </div>
+                    <button class="manuscript-btn" onclick="smartSearch('Alcorão Sagrado tradução confiável', 'google')">Ler sobre o Alcorão</button>
+                </div>
+            </div>
+
+            <div class="religion-card">
+                <div class="religion-header theme-judaism">
+                    <i class="fas fa-star-of-david religion-icon"></i>
+                    <h3>Judaísmo</h3>
+                    <small>A tradição da aliança</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Filosofia:</strong> A vida é santificada através do cumprimento dos Mitzvot (mandamentos). Estudo e questionamento são formas de oração.</p>
+                    <p><strong>Rito Importante:</strong> O Shabbat, dia de descanso sagrado semanal.</p>
+                    <button class="manuscript-btn" onclick="smartSearch('Torá e Talmude explicados', 'google')">Pesquisar Torá</button>
+                </div>
+            </div>
+
+            <div class="religion-card">
+                <div class="religion-header theme-eastern">
+                    <i class="fas fa-om religion-icon"></i>
+                    <h3>Filosofias Orientais</h3>
+                    <small>Budismo, Hinduísmo, Taoísmo</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Conceitos Chave:</strong> Karma (lei de causa e efeito), Dharma (dever cósmico) e Nirvana (libertação do sofrimento).</p>
+                    <p><strong>Hinduísmo:</strong> Não é politeísta no senso comum; todos os deuses são facetas de uma única realidade suprema (Brahman).</p>
+                    <button class="manuscript-btn" onclick="smartSearch('Vedas e Tripitaka budista textos', 'google')">Buscar Textos Sagrados</button>
+                </div>
+            </div>
+
+            <div class="religion-card">
+                <div class="religion-header theme-indigenous">
+                    <i class="fas fa-feather-alt religion-icon"></i>
+                    <h3>Espiritualidade Indígena</h3>
+                    <small>Sabedoria Ancestral da Terra</small>
+                </div>
+                <div class="religion-body">
+                    <p><strong>Filosofia:</strong> A terra não pertence ao homem; o homem pertence à terra. Tudo tem espírito (animismo).</p>
+                    <p><strong>Xamanismo:</strong> O Pajé atua como intermediário entre o mundo físico e espiritual para cura e orientação.</p>
+                    <button class="manuscript-btn" onclick="smartSearch('Cosmologia indígena brasileira guarani yanomami', 'google')">Explorar Mitos Indígenas</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="search" class="page-section">
+        <h2>Biblioteca Digital da Humanidade</h2>
+        <p>Use nossa pesquisa inteligente para encontrar manuscritos e artigos acadêmicos diretamente.</p>
+        
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 15px; border: 2px solid var(--accent-color); text-align: center;">
+            <i class="fas fa-book-reader" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+            <br>
+            <input type="text" id="custom-search" placeholder="Ex: Ritos funerários no Egito Antigo..." style="width: 70%; padding: 15px; border-radius: 30px; border: 1px solid #ccc; font-size: 1rem;">
+            <br><br>
+            <button onclick="executeCustomSearch('google')" class="action-btn" style="background: #2c3e50;"><i class="fab fa-google"></i> Pesquisar Artigos</button>
+            <button onclick="executeCustomSearch('youtube')" class="action-btn" style="background: #c0392b;"><i class="fab fa-youtube"></i> Ver Documentários</button>
+        </div>
+    </section>
+
+    <button id="audio-guide" onclick="readCurrentSection()" title="Ouvir conteúdo da seção atual">
+        <i class="fas fa-headset"></i>
+    </button>
+
+    <footer>
+        <p>&copy; 2026 Mosaico da Fé. Todos os direitos reservados.</p>
+        <p>Curadoria e Design Acessível: <strong>Bruno Reallyme</strong></p>
+        <p>Visite: <a href="http://www.universoreallyme.com.br" target="_blank">www.universoreallyme.com.br</a></p>
+    </footer>
+
+    <script>
+        // --- FUNÇÕES DE NAVEGAÇÃO ---
+        function showSection(id) {
+            // Esconde todas as seções
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-section'));
+            // Remove active dos botões
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            // Mostra a escolhida
+            document.getElementById(id).classList.add('active-section');
+            // Ativa botão correspondente
+            event.target.classList.add('active'); // Nota: requer que o click venha do botão
+
+            // Feedback de voz curto
+            speak("Navegando para " + id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- FUNÇÕES DE PESQUISA ---
+        function smartSearch(query, platform) {
+            let url = '';
+            if(platform === 'google') {
+                url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            } else {
+                url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+            }
+            window.open(url, '_blank');
+        }
+
+        function executeCustomSearch(platform) {
+            const val = document.getElementById('custom-search').value;
+            if(val) {
+                smartSearch(val + ' religião teologia história', platform);
+            } else {
+                speak("Por favor, digite algo para pesquisar.");
+            }
+        }
+
+        // --- ACESSIBILIDADE ---
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            speak("Alto contraste alterado.");
+        }
+
+        function toggleFontSize() {
+            document.body.classList.toggle('large-font-mode');
+            speak("Tamanho da fonte alterado.");
+        }
+
+        function toggleDyslexia() {
+            document.body.classList.toggle('dyslexia-font');
+            speak("Fonte para dislexia alterada.");
+        }
+
+        // --- SINTETIZADOR DE VOZ (Google PT-BR Feminina) ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Para anterior
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                
+                // Tentar selecionar voz feminina do Google
+                const voices = window.speechSynthesis.getVoices();
+                const preferredVoice = voices.find(v => v.lang === 'pt-BR' && (v.name.includes('Google') || v.name.includes('Luciana') || v.name.includes('Female')));
+                
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+
+                utterance.rate = 1.0;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function stopSpeak() {
+            window.speechSynthesis.cancel();
+        }
+
+        function readCurrentSection() {
+            // Lê o título e o primeiro parágrafo da seção visível
+            const activeSec = document.querySelector('.active-section');
+            if(activeSec) {
+                let textToRead = "";
+                const title = activeSec.querySelector('h2').innerText;
+                const paras = activeSec.querySelectorAll('p');
+                textToRead += title + ". ";
+                paras.forEach(p => textToRead += p.innerText + " ");
+                
+                speak("Lendo seção atual: " + textToRead);
+            }
+        }
+
+        // Carregar vozes ao iniciar
+        window.speechSynthesis.onvoiceschanged = function() {};
+
+    </script>
+</body>
+</html>
